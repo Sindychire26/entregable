@@ -3,24 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- La siguiente linea es para utilizar la hoja de estilos -->
-    <link rel="stylesheet" href="estilo.css">
-    <title>login</title>
+    <title>Login - Sistema</title>
+    <link rel="stylesheet" href="/presentacion/css/estilos.css">
 </head>
 <body>
-    <h1>Iniciar Sesión</h1>
-    <form action="logincontroller.php" method="post">
-        <input name="nombre_usuario" type="text" placeholder="Escribe tu nombre de usuario">
-        <br><br>
-        <input name="contrasena" type="password" placeholder="Contraseña">
-        <br><br>
-        <input type="submit" value="Iniciar sesión">
+    <div class="login-container">
+        <h1>Iniciar Sesión</h1>
+        <form action="logincontroller.php" method="post">
+            <input type="text" name="nombre_usuario" placeholder="Nombre de usuario" required>
+            <input type="password" name="contrasena" placeholder="Contraseña" required>
+            <input type="submit" value="Iniciar sesión">
+        </form>
+
         <?php if (isset($_GET['error'])): ?>
-    <div class="error">
-        Las credenciales del usuario no existen
+            <div class="error">Usuario o contraseña incorrectos</div>
+        <?php endif; ?>
     </div>
-    </form>
-<?php endif; ?>
 </body>
 </html>
